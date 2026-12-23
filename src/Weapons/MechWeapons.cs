@@ -214,7 +214,7 @@ public class RAHawkMissile : Projectile, IDamagable {
 	) {
 		weapon = MechMissileWeapon.netWeapon;
 		vel.x = 400 * xDir;
-		damager.damage = 2;
+		damager.damage = 1;
 		projId = (int)ProjIds.RAHawkMissile;
 		maxTime = 0.5f;
 		fadeOnAutoDestroy = true;
@@ -275,21 +275,32 @@ public class MechTorpedoWeapon : Weapon {
 }
 
 public class MechChainProj : Projectile {
-	public MechChainProj(Weapon weapon, Point pos, int xDir, Player player, ushort netProjId, bool rpc = false) :
-		base(weapon, pos, xDir, 0, 3, player, "ra_kangaroo_chain_proj", Global.defFlinch, 0.5f, netProjId, player.ownedByLocalPlayer) {
+	
+	public MechChainProj(
+		Point pos, int xDir, Actor owner, ushort? netId,
+		bool sendRpc = false, Player? altPlayer = null
+	) : base(
+		pos, xDir, owner, "ra_kangaroo_chain_proj", netId, altPlayer
+	) {
+		weapon = MechChainWeapon.netWeapon;
 		projId = (int)ProjIds.MechChain;
-
+		damager.damage = 3;
+		damager.flinch = Global.defFlinch;
+		damager.hitCooldown = 30f;
 		destroyOnHit = false;
 		shouldShieldBlock = false;
 		shouldVortexSuck = false;
 
-		if (rpc) {
-			rpcCreate(pos, player, netProjId, xDir);
+		if (sendRpc) {
+			rpcCreate(pos, owner, ownerPlayer, netId, xDir);
 		}
 		canBeLocal = false;
 	}
-	public override void onHitDamagable(IDamagable damagable) {
-		base.onHitDamagable(damagable);
+	[RPCCreateProj(ProjIds.MechChain)]
+	public static Projectile rpcInvoke(ProjParameters args) {
+		return new MechChainProj(
+			args.pos, args.xDir, args.owner, args.netId, altPlayer: args.player
+		);
 	}
 }
 
@@ -305,29 +316,59 @@ public class MechBusterWeapon : Weapon {
 }
 
 public class MechBusterProj : Projectile {
-	public MechBusterProj(Weapon weapon, Point pos, int xDir, Player player, ushort netProjId, bool rpc = false) :
-		base(weapon, pos, xDir, 200, 4, player, "ra_minigoliath_proj", Global.defFlinch, 0.25f, netProjId, player.ownedByLocalPlayer) {
+	public MechBusterProj(
+		Point pos, int xDir, Actor owner, ushort? netId,
+		bool sendRpc = false, Player? altPlayer = null
+	) : base(
+		pos, xDir, owner, "ra_minigoliath_proj", netId, altPlayer
+	) {
+		weapon = MechBusterWeapon.netWeapon;
+		damager.damage = 4;
+		damager.flinch = Global.defFlinch;
+		damager.hitCooldown = 15f;
+		vel.x = 200 * xDir;
 		projId = (int)ProjIds.MechBuster;
 		maxTime = 0.75f;
-		if (rpc) {
-			rpcCreate(pos, player, netProjId, xDir);
+		if (sendRpc) {
+			rpcCreate(pos, owner, ownerPlayer, netId, xDir);
 		}
+	}
+	[RPCCreateProj(ProjIds.MechBuster)]
+	public static Projectile rpcInvoke(ProjParameters args) {
+		return new MechBusterProj(
+			args.pos, args.xDir, args.owner, args.netId, altPlayer: args.player
+		);
 	}
 }
 
 public class MechBusterProj2 : Projectile {
 	int type = 0;
 	float startY;
-	public MechBusterProj2(Weapon weapon, Point pos, int xDir, int type, Player player, ushort netProjId, bool rpc = false) :
-		base(weapon, pos, xDir, 200, 4, player, "ra_minigoliath_proj2", Global.defFlinch, 0.25f, netProjId, player.ownedByLocalPlayer) {
+	public MechBusterProj2(
+		Point pos, int xDir, int type, Actor owner, ushort? netId,
+		bool sendRpc = false, Player? altPlayer = null
+	) : base(
+		pos, xDir, owner, "ra_minigoliath_proj2", netId, altPlayer
+	) {
+		weapon = MechBusterWeapon.netWeapon;
+		damager.damage = 4;
+		damager.flinch = Global.defFlinch;
+		damager.hitCooldown = 15f;
+		vel.x = 200 * xDir;
 		maxTime = 0.75f;
 		projId = (int)ProjIds.MechBuster2;
 		startY = pos.y;
 		this.type = type;
-		if (rpc) {
-			rpcCreate(pos, player, netProjId, xDir, (byte)type);
+		if (sendRpc) {
+			rpcCreate(pos, owner, ownerPlayer, netId, xDir, (byte)type);
 		}
 		projId = (int)ProjIds.MechBuster;
+	}
+	[RPCCreateProj(ProjIds.MechBuster2)]
+	public static Projectile rpcInvoke(ProjParameters args) {
+		return new MechBusterProj2(
+			args.pos, args.xDir, args.extraData[0], args.owner, args.netId, altPlayer: args.player
+		);
 	}
 
 	public override void update() {

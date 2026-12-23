@@ -257,8 +257,8 @@ public class KangarooChainAttack : KangarooState {
 
 		if (kangaroo.frameIndex == 2 && mcp == null) {
 			mcp = new MechChainProj(
-				new MechChainWeapon(), shootPos ?? new Point (0,0),
-				kangaroo.xDir, player, player.getNextActorNetId(), rpc: true
+				shootPos ?? new Point (0,0), kangaroo.xDir, ride,
+				player.getNextActorNetId(), sendRpc: true
 			);
 		}
 

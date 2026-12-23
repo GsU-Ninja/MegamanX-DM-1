@@ -156,9 +156,9 @@ public partial class RPCCreateProj : RPC {
 		//	case (int)ProjIds.MechTorpedo:
 			//	proj = new TorpedoProj(new MechTorpedoWeapon(), pos, xDir, player, 2, netProjByte);
 		//		break;
-			case (int)ProjIds.MechChain:
-				proj = new MechChainProj(new MechChainWeapon(), pos, xDir, player, netProjByte);
-				break;
+			//case (int)ProjIds.MechChain:
+			//	proj = new MechChainProj(new MechChainWeapon(), pos, xDir, player, netProjByte);
+			//	break;
 			//case (int)ProjIds.MechBuster:
 			//	proj = new MechBusterProj(new MechBusterWeapon(), pos, xDir, player, netProjByte);
 			//	break;

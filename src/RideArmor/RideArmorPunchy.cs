@@ -398,8 +398,8 @@ public class RAMiniGoliathShoot : RideArmorState {
 			didShoot = true;
 			ride.playSound("buster4", sendRpc: true);
 			new MechBusterProj(
-				MechBusterWeapon.netWeapon, shootPoi.Value, ride.xDir, player,
-				player.getNextActorNetId(), rpc: true
+				shootPoi.Value, ride.xDir, ride,
+				player.getNextActorNetId(), sendRpc: true
 			);
 		}
 		if (ride.isAnimOver()) {

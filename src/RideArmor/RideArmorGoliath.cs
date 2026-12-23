@@ -100,9 +100,9 @@ public class RArmorGoliath : RideArmor {
             playSound("buster2X3", forcePlay: false, sendRpc: true);
 			busterAmmo -= 16;
             busterOnce = true;
-			new MechBusterProj2(busterWeapon, goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, 0, player, player.getNextActorNetId(), rpc: true);
-            new MechBusterProj(busterWeapon, goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, player, player.getNextActorNetId(), rpc: true);
-           	new MechBusterProj2(busterWeapon, goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, 1, player, player.getNextActorNetId(), rpc: true);
+			new MechBusterProj2(goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, 0, this, player.getNextActorNetId(), sendRpc: true);
+            new MechBusterProj(goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, this, player.getNextActorNetId(), sendRpc: true);
+           	new MechBusterProj2(goliathBusterAnim.getFirstPOIOrDefault("b", 0), xDir, 1, this, player.getNextActorNetId(), sendRpc: true);
         } else if (goliathBusterAnim == null) {
             busterOnce = false;
         }
