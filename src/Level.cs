@@ -2589,7 +2589,7 @@ public partial class Level {
 			setWeatherControlCenter(2);
 			weatherSprites = 2;
 		}
-
+		/*
 		if (Global.level.mainPlayer != null && Global.level.mainPlayer.character != null) {
 			Fonts.drawText(
 				FontType.Red, powerplant2State.ToString(),
@@ -2602,6 +2602,7 @@ public partial class Level {
 				Alignment.Center, true, depth: ZIndex.AboveFont
 			);
 		}
+		*/
 	}
 	public void setWeatherControlCenter(int Mode) {
 		parallaxShader?.SetUniform("controlMode", Mode);
