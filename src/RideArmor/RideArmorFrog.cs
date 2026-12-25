@@ -107,17 +107,13 @@ public class RArmorFrog : RideArmor {
 	}
 
 	public override bool attackCtrl() {
-		bool shootPressed = input.isPressed(Control.Shoot, player);
-		int iyDir =  input.getYDir(player);
-
-		if (shootPressed && !grounded && iyDir == 1) {
+		bool dashAndDownPressed = input.isHeld(Control.Down, player) && input.isHeld(Control.Dash, player);
+		if (dashAndDownPressed && !grounded) {
 			if (groundPoundCooldown <= 0) {
 				changeState(new RAFrogGroundPoundStart());
 				return true;
 			}
-			return false;
 		}
-
 		if (input.isPressed(Control.Shoot, player) && missileCooldown <= 0) {
 			changeState(new RAFrogShoot());
 			return true;
